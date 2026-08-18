@@ -169,11 +169,11 @@ NonLinearDiffusion::assemble_system()
                     fe_values.JxW(q);
                 }
 
-              // -F(v)
+              // F(v)
               cell_rhs(i) +=
                 f_loc * fe_values.shape_value(i, q) * fe_values.JxW(q);
 
-              // a(u, v)
+              // -R(u, v)
               cell_rhs(i) -=
                 (mu_0_loc + mu_1_loc * solution_loc[q] * solution_loc[q]) *
                 scalar_product(solution_gradient_loc[q],
